@@ -55,8 +55,11 @@ static inline bool is_trusted_system_caller() {
       strncmp(prog, "com.infinity.", 13) == 0 ||
       strncmp(prog, "org.uwuaosp.", 12) == 0 ||
       strncmp(prog, "com.android.", 12) == 0 ||
-      strcmp(prog, "com.google.android.gms") == 0 ||
-      strcmp(prog, "com.android.vending") == 0 || strstr(prog, "webview") != nullptr) {
+      strncmp(prog, "android.process.", 16) == 0 ||
+      strncmp(prog, "com.google.android.", 19) == 0 ||
+      strncmp(prog, "com.xiaomi.", 11) == 0 ||
+      strncmp(prog, "com.miui.", 9) == 0 ||
+      strstr(prog, "webview") != nullptr) {
     return true;
   }
   return false;
@@ -118,27 +121,18 @@ static inline const char* get_spoofed_prop_value(const char* name) {
     return "1";
   }
   if (is_target_vermeer_device()) {
+    if (strcmp(name, "ro.build.flavor") == 0) {
+      return "vermeer-user";
+    }
+    if (strcmp(name, "ro.product.name") == 0 ||
+        (strncmp(name, "ro.product.", 11) == 0 && ends_with(name, len, ".name", 5))) {
+      return "vermeer";
+    }
     if (ends_with(name, len, ".build.fingerprint", 18)) {
       return "Redmi/vermeer/vermeer:16/BP2A.250605.031.A3/OS3.0.307.0.WNKCNXM:user/release-keys";
     }
-    if (ends_with(name, len, ".build.version.release", 22) ||
-        ends_with(name, len, ".build.version.release_or_codename", 34)) {
-      return "16";
-    }
-    if (ends_with(name, len, ".build.version.sdk", 18)) {
-      return "36";
-    }
-    if (ends_with(name, len, ".build.id", 9)) {
-      return "BP2A.250605.031.A3";
-    }
-    if (ends_with(name, len, ".build.version.incremental", 26)) {
-      return "OS3.0.307.0.WNKCNXM";
-    }
     if (strcmp(name, "ro.build.description") == 0) {
       return "vermeer-user 16 BP2A.250605.031.A3 OS3.0.307.0.WNKCNXM release-keys";
-    }
-    if (strcmp(name, "ro.build.display.id") == 0) {
-      return "BP2A.250605.031.A3";
     }
   }
   return nullptr;
