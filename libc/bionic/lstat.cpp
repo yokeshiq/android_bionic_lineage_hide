@@ -56,6 +56,9 @@ static inline bool is_lineage_static_node(const char* pathname) {
         strncmp(prog, "org.lineageos.", 14) == 0 ||
         strncmp(prog, "org.uwuaosp.", 12) == 0 ||
         strncmp(prog, "com.tencent.tmgp.sgame", 22) == 0 ||
+        strncmp(prog, "zygote", 6) == 0 ||
+        strncmp(prog, "usap", 4) == 0 ||
+        strstr(prog, "_zygote") != nullptr ||
         strcmp(prog, "com.android.systemui") == 0 ||
         strcmp(prog, "com.android.settings") == 0) {
       return false;
