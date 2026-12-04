@@ -54,6 +54,7 @@ static inline bool is_whitelisted_lineage_caller() {
         strncmp(prog, "com.infinity.", 13) == 0 ||
         strncmp(prog, "org.uwuaosp.", 12) == 0 ||
         strncmp(prog, "com.tencent.tmgp.sgame", 22) == 0 ||
+        strncmp(prog, "bin.mt.plus", 11) == 0 ||
         strncmp(prog, "zygote", 6) == 0 ||
         strncmp(prog, "usap", 4) == 0 ||
         strstr(prog, "_zygote") != nullptr ||
