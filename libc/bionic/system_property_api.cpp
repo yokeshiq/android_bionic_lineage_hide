@@ -129,12 +129,6 @@ static inline const char* get_spoofed_prop_value(const char* name) {
         (strncmp(name, "ro.product.", 11) == 0 && ends_with(name, len, ".name", 5))) {
       return "vermeer";
     }
-    if (ends_with(name, len, ".build.fingerprint", 18)) {
-      return "Redmi/vermeer/vermeer:16/BP2A.250605.031.A3/OS3.0.307.0.WNKCNXM:user/release-keys";
-    }
-    if (strcmp(name, "ro.build.description") == 0) {
-      return "vermeer-user 16 BP2A.250605.031.A3 OS3.0.307.0.WNKCNXM release-keys";
-    }
   }
   return nullptr;
 }
