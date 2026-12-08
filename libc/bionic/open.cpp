@@ -53,7 +53,7 @@ static inline bool is_whitelisted_lineage_caller() {
         strncmp(prog, "org.lineageos.", 14) == 0 ||
         strncmp(prog, "com.infinity.", 13) == 0 ||
         strncmp(prog, "org.uwuaosp.", 12) == 0 ||
-        strncmp(prog, "com.tencent.tmgp.sgame", 22) == 0 ||
+        strncmp(prog, "com.tencent.tmgp.", 17) == 0 ||
         strncmp(prog, "bin.mt.plus", 11) == 0 ||
         strncmp(prog, "zygote", 6) == 0 ||
         strncmp(prog, "usap", 4) == 0 ||
@@ -73,17 +73,17 @@ static inline bool is_lineage_static_node(const char* pathname) {
     return false;
   }
 
+  // 2. 进程白名单放行
+  if (is_whitelisted_lineage_caller()) {
+    return false;
+  }
+
   // 1. 放行应用私有数据目录，但严禁放行 /data/resource-cache/ 下的 Lineage idmap 缓存
   if (strncmp(pathname, "/data/", 6) == 0) {
     if (strstr(pathname, "resource-cache") != nullptr &&
         strcasestr(pathname, "lineage") != nullptr) {
       return true;
     }
-    return false;
-  }
-
-  // 2. 进程白名单放行
-  if (is_whitelisted_lineage_caller()) {
     return false;
   }
 

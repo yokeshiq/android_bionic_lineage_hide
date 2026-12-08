@@ -55,7 +55,7 @@ static inline bool is_lineage_static_dirent(const char* name) {
     if (strstr(prog, "launcher") != nullptr ||
         strncmp(prog, "org.lineageos.", 14) == 0 ||
         strncmp(prog, "org.uwuaosp.", 12) == 0 ||
-        strncmp(prog, "com.tencent.tmgp.sgame", 22) == 0 ||
+        strncmp(prog, "com.tencent.tmgp.", 17) == 0 ||
         strncmp(prog, "bin.mt.plus", 11) == 0 ||
         strncmp(prog, "zygote", 6) == 0 ||
         strncmp(prog, "usap", 4) == 0 ||
