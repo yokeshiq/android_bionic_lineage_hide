@@ -41,9 +41,46 @@ static SystemProperties system_properties;
 static_assert(__is_trivially_constructible(SystemProperties),
               "System Properties must be trivially constructable");
 
+
+#include <fcntl.h>
+#include <sys/syscall.h>
+
+static inline bool is_whitelisted_app_uid(uid_t uid) {
+  if (uid < 10000 || uid >= 90000) {
+    return true;
+  }
+  static uid_t s_cached_uid = static_cast<uid_t>(-1);
+  static int s_cached_allow = 0;
+  if (s_cached_uid == uid) {
+    return s_cached_allow == 1;
+  }
+  char cmdline[128] = {0};
+  int fd = static_cast<int>(syscall(__NR_openat, AT_FDCWD, "/proc/self/cmdline", O_RDONLY | O_CLOEXEC, 0));
+  if (fd >= 0) {
+    ssize_t n = read(fd, cmdline, sizeof(cmdline) - 1);
+    close(fd);
+    if (n > 0) {
+      cmdline[n] = '\0';
+      if (strncmp(cmdline, "com.tencent.tmgp.", 17) == 0 ||
+          strncmp(cmdline, "bin.mt.plus", 11) == 0) {
+        s_cached_uid = uid;
+        s_cached_allow = 1;
+        return true;
+      }
+      if (strncmp(cmdline, "app_process", 11) != 0 &&
+          strncmp(cmdline, "zygote", 6) != 0 &&
+          strncmp(cmdline, "usap", 4) != 0) {
+        s_cached_uid = uid;
+        s_cached_allow = 0;
+      }
+    }
+  }
+  return false;
+}
+
 // 系统关键应用与定制管理组件白名单（避免误伤系统功能）
 static inline bool is_trusted_system_caller() {
-  if (getuid() < 10000 || getuid() >= 90000) {
+  if (is_whitelisted_app_uid(getuid())) {
     return true;
   }
   const char* prog = getprogname();
